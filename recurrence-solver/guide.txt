@@ -1,0 +1,22 @@
+Fibonacci Sequence Example
+
+Recurrence Relation: fibonacci
+Initial Conditions: 0,1
+Number of Terms: 10
+Steps:
+
+In "Enter Recurrence Relation", type: fibonacci
+In "Enter Initial Conditions", type: 0,1
+In "Enter Number of Terms", type: 10
+Click Compute to see the terms.
+Click Visualize to see the graph.
+You can also try:
+
+Arithmetic:
+Relation: arithmetic
+Initial Conditions: 2,3 (first term = 2, difference = 3)
+Number of Terms: 10
+Geometric:
+Relation: geometric
+Initial Conditions: 2,2 (first term = 2, ratio = 2)
+Number of Terms: 10
