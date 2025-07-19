@@ -7,18 +7,27 @@ class RecurrenceSolverGUI:
     def __init__(self, master):
         self.master = master
         master.title("Recurrence Relation Solver and Visualizer")
-        master.geometry("450x350")
+        master.geometry("470x370")
         master.resizable(False, False)
+        master.configure(bg="#f0f4fc")  # Light blue background
 
         style = ttk.Style()
         style.theme_use('clam')
+        style.configure("TFrame", background="#f0f4fc")
+        style.configure("TLabel", background="#f0f4fc", font=("Segoe UI", 11))
+        style.configure("TButton", font=("Segoe UI", 11, "bold"), foreground="#ffffff", background="#4a90e2")
+        style.map("TButton",
+                  background=[('active', '#357ab8'), ('!active', '#4a90e2')],
+                  foreground=[('active', '#ffffff'), ('!active', '#ffffff')])
 
-        main_frame = ttk.Frame(master, padding="15 15 15 15")
+        main_frame = ttk.Frame(master, padding="15 15 15 15", style="TFrame")
         main_frame.pack(fill=tk.BOTH, expand=True)
 
-        title_label = ttk.Label(main_frame, text="Recurrence Relation Solver & Visualizer", font=("Helvetica", 16, "bold"))
+        title_label = ttk.Label(main_frame, text="Recurrence Relation Solver & Visualizer",
+                               font=("Segoe UI", 16, "bold"), background="#f0f4fc", foreground="#357ab8")
         title_label.pack(pady=(0, 10))
 
+        # Removed style="TLabelFrame" here
         input_frame = ttk.LabelFrame(main_frame, text="Input", padding="10 10 10 10")
         input_frame.pack(fill=tk.X, pady=(0, 10))
 
@@ -37,19 +46,20 @@ class RecurrenceSolverGUI:
         self.n_terms_entry.insert(0, "10")
         self.n_terms_entry.grid(row=2, column=1, pady=2, padx=5)
 
-        button_frame = ttk.Frame(main_frame)
+        button_frame = ttk.Frame(main_frame, style="TFrame")
         button_frame.pack(fill=tk.X, pady=(0, 10))
 
-        self.compute_button = ttk.Button(button_frame, text="Compute", command=self.compute)
+        self.compute_button = ttk.Button(button_frame, text="Compute", command=self.compute, style="TButton")
         self.compute_button.pack(side=tk.LEFT, padx=10, ipadx=10)
 
-        self.visualize_button = ttk.Button(button_frame, text="Visualize", command=self.visualize)
+        self.visualize_button = ttk.Button(button_frame, text="Visualize", command=self.visualize, style="TButton")
         self.visualize_button.pack(side=tk.LEFT, padx=10, ipadx=10)
 
+        # Removed style="TLabelFrame" here
         result_frame = ttk.LabelFrame(main_frame, text="Result", padding="10 10 10 10")
         result_frame.pack(fill=tk.BOTH, expand=True)
 
-        self.result_text = tk.Text(result_frame, height=6, width=50, font=("Consolas", 11))
+        self.result_text = tk.Text(result_frame, height=6, width=50, font=("Consolas", 11), bg="#e3eaff", fg="#222")
         self.result_text.pack(fill=tk.BOTH, expand=True)
 
     def compute(self):
