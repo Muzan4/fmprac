@@ -32,7 +32,7 @@ class RecurrenceSolverGUI:
         input_frame.pack(fill=tk.X, pady=(0, 10))
 
         ttk.Label(input_frame, text="Relation Type:").grid(row=0, column=0, sticky=tk.W, pady=2)
-        self.relation_entry = ttk.Combobox(input_frame, values=["fibonacci", "arithmetic", "geometric","factorial"], state="readonly")
+        self.relation_entry = ttk.Combobox(input_frame, values=["fibonacci", "arithmetic", "geometric", "factorial", "catalan"], state="readonly")
         self.relation_entry.set("fibonacci")
         self.relation_entry.grid(row=0, column=1, pady=2, padx=5)
 

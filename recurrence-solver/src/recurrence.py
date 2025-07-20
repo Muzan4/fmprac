@@ -1,3 +1,5 @@
+import math
+
 def fibonacci(n):
     if n <= 0:
         return 0
@@ -18,6 +20,12 @@ def factorial(n):
     else:
         return n * factorial(n - 1)
 
+def catalan_number(n):
+    return math.comb(2 * n, n) // (n + 1)
+
+def catalan_series(n_terms):
+    return [catalan_number(i) for i in range(n_terms)]
+
 def compute_terms(relation, initial_conditions, n):
     terms = initial_conditions[:]
     for i in range(len(initial_conditions), n):
@@ -29,10 +37,15 @@ def compute_terms(relation, initial_conditions, n):
             terms.append(geometric_sequence(initial_conditions[0], initial_conditions[1], i + 1))
         elif relation == 'factorial':
             terms.append(factorial(i))
+        elif relation == 'catalan':
+            # For catalan, ignore initial_conditions and compute catalan series
+            catalan_terms = catalan_series(n)
+            terms = catalan_terms
+            break
     return terms
 
 def solve_recurrence(relation, initial_conditions, n):
-    if relation not in ['fibonacci', 'arithmetic', 'geometric', 'factorial']:
+    if relation not in ['fibonacci', 'arithmetic', 'geometric', 'factorial', 'catalan']:
         raise ValueError("Unsupported recurrence relation.")
     return compute_terms(relation, initial_conditions, n)
 
