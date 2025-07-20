@@ -65,13 +65,22 @@ class RecurrenceSolverGUI:
     def compute(self):
         try:
             relation = self.relation_entry.get().strip().lower()
-            initial_conditions = self.initial_conditions_entry.get().split(',')
-            initial_conditions = [int(x.strip()) for x in initial_conditions]
-            n_terms = int(self.n_terms_entry.get().strip())
-
-            terms = solve_recurrence(relation, initial_conditions, n_terms)
-            self.result_text.delete(1.0, tk.END)
-            self.result_text.insert(tk.END, f"Computed Terms:\n{terms}\n")
+            if relation == 'factorial':
+                # For factorial, parse initial_conditions as a single integer
+                initial_conditions_str = self.initial_conditions_entry.get().strip()
+                if not initial_conditions_str.isdigit():
+                    raise ValueError("Please enter a single non-negative integer for factorial.")
+                initial_conditions = [int(initial_conditions_str)]
+                result = solve_recurrence(relation, initial_conditions, None)
+                self.result_text.delete(1.0, tk.END)
+                self.result_text.insert(tk.END, f"Factorial of {initial_conditions[0]} is: {result}\n")
+            else:
+                initial_conditions = self.initial_conditions_entry.get().split(',')
+                initial_conditions = [int(x.strip()) for x in initial_conditions]
+                n_terms = int(self.n_terms_entry.get().strip())
+                terms = solve_recurrence(relation, initial_conditions, n_terms)
+                self.result_text.delete(1.0, tk.END)
+                self.result_text.insert(tk.END, f"Computed Terms:\n{terms}\n")
         except Exception as e:
             messagebox.showerror("Error", str(e))
 

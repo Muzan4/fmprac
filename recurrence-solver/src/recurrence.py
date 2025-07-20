@@ -47,6 +47,10 @@ def compute_terms(relation, initial_conditions, n):
 def solve_recurrence(relation, initial_conditions, n):
     if relation not in ['fibonacci', 'arithmetic', 'geometric', 'factorial', 'catalan']:
         raise ValueError("Unsupported recurrence relation.")
+    if relation == 'factorial':
+        if len(initial_conditions) != 1:
+            raise ValueError("Factorial requires exactly one input number.")
+        return factorial(initial_conditions[0])
     return compute_terms(relation, initial_conditions, n)
 
 def compute_recurrence(relation, initial_conditions, n_terms):
@@ -55,3 +59,13 @@ def compute_recurrence(relation, initial_conditions, n_terms):
     for i in range(len(initial_conditions), n_terms):
         seq.append(relation(seq, i))
     return seq
+
+def test_factorial():
+    print("Testing factorial function and compute_terms for factorial relation:")
+    n = 10
+    initial_conditions = []
+    terms = compute_terms('factorial', initial_conditions, n)
+    print(f"Factorial terms for n={n}: {terms}")
+
+if __name__ == "__main__":
+    test_factorial()
