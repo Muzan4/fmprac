@@ -21,9 +21,10 @@ def compare_exact_and_approximate(exact_sequence, approximate_sequence, title='C
     plt.show()
 
 
-def visualize_sequence(sequence, title="Sequence Visualization"):
+def visualize_sequence(sequence, title="Sequence Visualization", start_n=0):
     plt.figure(figsize=(6, 4))
-    plt.plot(range(len(sequence)), sequence, marker='o')
+    x_vals = list(range(start_n, start_n + len(sequence)))
+    plt.plot(x_vals, sequence, marker='o')
     plt.title(title)
     plt.xlabel("n")
     plt.ylabel("Term Value")

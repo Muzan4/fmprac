@@ -1,5 +1,11 @@
 import math
 
+def hanoiMoves(n):
+    if n == 1:
+        return 1
+    else:
+        return 2*hanoiMoves(n-1)+1
+    
 def fibonacci(n):
     if n <= 0:
         return 0
@@ -45,12 +51,16 @@ def compute_terms(relation, initial_conditions, n):
     return terms
 
 def solve_recurrence(relation, initial_conditions, n):
-    if relation not in ['fibonacci', 'arithmetic', 'geometric', 'factorial', 'catalan']:
+    if relation not in ['fibonacci', 'arithmetic', 'geometric', 'factorial', 'catalan','towerofhanoi']:
         raise ValueError("Unsupported recurrence relation.")
     if relation == 'factorial':
         if len(initial_conditions) != 1:
             raise ValueError("Factorial requires exactly one input number.")
         return factorial(initial_conditions[0])
+    if relation == 'towerofhanoi':
+        if len(initial_conditions) != 1:
+            raise ValueError("Tower of Hanoi requires exactly one input (number of disks).")
+        return hanoiMoves(initial_conditions[0])
     return compute_terms(relation, initial_conditions, n)
 
 def compute_recurrence(relation, initial_conditions, n_terms):
