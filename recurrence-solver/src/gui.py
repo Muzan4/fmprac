@@ -1,6 +1,6 @@
 import tkinter as tk
 from tkinter import ttk, messagebox
-from recurrence import solve_recurrence
+from recurrence import solve_recurrence, factorial
 from visualizer import visualize_sequence
 
 class RecurrenceSolverGUI:
@@ -87,14 +87,26 @@ class RecurrenceSolverGUI:
     def visualize(self):
         try:
             relation = self.relation_entry.get().strip().lower()
-            initial_conditions = self.initial_conditions_entry.get().split(',')
-            initial_conditions = [int(x.strip()) for x in initial_conditions]
-            n_terms = int(self.n_terms_entry.get().strip())
-
-            terms = solve_recurrence(relation, initial_conditions, n_terms)
+            if relation == 'factorial':
+                initial_conditions_str = self.initial_conditions_entry.get().strip()
+                if not initial_conditions_str.isdigit():
+                    raise ValueError("Please enter a single non-negative integer for factorial.")
+                n = int(initial_conditions_str)
+                # Generate factorial sequence from 0 to n
+                terms = [factorial(i) for i in range(n + 1)]
+            else:
+                initial_conditions = self.initial_conditions_entry.get().split(',')
+                initial_conditions = [int(x.strip()) for x in initial_conditions]
+                n_terms = int(self.n_terms_entry.get().strip())
+                terms = solve_recurrence(relation, initial_conditions, n_terms)
             visualize_sequence(terms)
         except Exception as e:
             messagebox.showerror("Error", str(e))
+
+if __name__ == "__main__":
+    root = tk.Tk()
+    gui = RecurrenceSolverGUI(root)
+    root.mainloop()
 
 if __name__ == "__main__":
     root = tk.Tk()
