@@ -12,6 +12,12 @@ def arithmetic_sequence(a, d, n):
 def geometric_sequence(a, r, n):
     return a * (r ** (n - 1))
 
+def factorial(n):
+    if n == 0 or n == 1:
+        return 1
+    else:
+        return n * factorial(n - 1)
+
 def compute_terms(relation, initial_conditions, n):
     terms = initial_conditions[:]
     for i in range(len(initial_conditions), n):
@@ -21,10 +27,12 @@ def compute_terms(relation, initial_conditions, n):
             terms.append(arithmetic_sequence(initial_conditions[0], initial_conditions[1], i + 1))
         elif relation == 'geometric':
             terms.append(geometric_sequence(initial_conditions[0], initial_conditions[1], i + 1))
+        elif relation == 'factorial':
+            terms.append(factorial(i))
     return terms
 
 def solve_recurrence(relation, initial_conditions, n):
-    if relation not in ['fibonacci', 'arithmetic', 'geometric']:
+    if relation not in ['fibonacci', 'arithmetic', 'geometric', 'factorial']:
         raise ValueError("Unsupported recurrence relation.")
     return compute_terms(relation, initial_conditions, n)
 
