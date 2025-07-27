@@ -5,7 +5,7 @@ import random
 # List of colors to choose from
 colors = ['b', 'g', 'r', 'c', 'm', 'y', 'k']
 
-def plot_sequence(sequence, title='Recurrence Relation Sequence', xlabel='Index (n)', ylabel='Value'):
+def plot_sequence(sequence, title='Recurrence Relation Sequence', xlabel='Index (n)', ylabel='Value', block=True):
     plt.style.use('cyberpunk')
     plt.figure(figsize=(10, 5))
     color = random.choice(colors)
@@ -15,9 +15,9 @@ def plot_sequence(sequence, title='Recurrence Relation Sequence', xlabel='Index 
     plt.xlabel(xlabel)
     plt.ylabel(ylabel)
     plt.grid()
-    plt.show()
+    plt.show(block=block)
 
-def compare_exact_and_approximate(exact_sequence, approximate_sequence, title='Comparison of Exact and Approximate Solutions'):
+def compare_exact_and_approximate(exact_sequence, approximate_sequence, title='Comparison of Exact and Approximate Solutions', block=True):
     plt.style.use('cyberpunk')
     plt.figure(figsize=(10, 5))
     color1, color2 = random.sample(colors, 2)
@@ -29,15 +29,18 @@ def compare_exact_and_approximate(exact_sequence, approximate_sequence, title='C
     plt.ylabel('Value')
     plt.legend()
     plt.grid()
-    plt.show()
+    plt.show(block=block)
 
 
-def visualize_sequence(sequence, title="Sequence Visualization", start_n=0):
+def visualize_sequence(sequence, title="Sequence Visualization", start_n=0, block=True):
+    plt.style.use('cyberpunk')
     plt.figure(figsize=(6, 4))
     x_vals = list(range(start_n, start_n + len(sequence)))
-    plt.plot(x_vals, sequence, marker='o')
+    color = random.choice(colors)
+    plt.plot(x_vals, sequence, marker='o', color=color)
+    mplcyberpunk.add_glow_effects()
     plt.title(title)
     plt.xlabel("n")
     plt.ylabel("Term Value")
     plt.grid(True)
-    plt.show()
+    plt.show(block=block)
