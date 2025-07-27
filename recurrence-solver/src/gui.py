@@ -32,7 +32,7 @@ class RecurrenceSolverGUI:
         input_frame.pack(fill=tk.X, pady=(0, 10))
 
         ttk.Label(input_frame, text="Relation Type:").grid(row=0, column=0, sticky=tk.W, pady=2)
-        self.relation_entry = ttk.Combobox(input_frame, values=["fibonacci", "arithmetic", "geometric", "factorial", "catalan"], state="readonly")
+        self.relation_entry = ttk.Combobox(input_frame, values=["fibonacci", "arithmetic", "geometric", "factorial", "catalan","towerofhanoi"], state="readonly")
         self.relation_entry.set("fibonacci")
         self.relation_entry.grid(row=0, column=1, pady=2, padx=5)
 
@@ -65,7 +65,7 @@ class RecurrenceSolverGUI:
     def compute(self):
         try:
             relation = self.relation_entry.get().strip().lower()
-            if relation == 'factorial':
+            if relation in ['factorial','towerofhanoi']:
                 # For factorial, parse initial_conditions as a single integer
                 initial_conditions_str = self.initial_conditions_entry.get().strip()
                 if not initial_conditions_str.isdigit():
@@ -73,7 +73,10 @@ class RecurrenceSolverGUI:
                 initial_conditions = [int(initial_conditions_str)]
                 result = solve_recurrence(relation, initial_conditions, None)
                 self.result_text.delete(1.0, tk.END)
-                self.result_text.insert(tk.END, f"Factorial of {initial_conditions[0]} is: {result}\n")
+                if relation == 'factorial':
+                    self.result_text.insert(tk.END, f"Factorial of {initial_conditions[0]} is: {result}\n")
+                else:
+                    self.result_text.insert(tk.END, f"Minimum moves for {initial_conditions[0]} disks: {result}\n")
             else:
                 initial_conditions = self.initial_conditions_entry.get().split(',')
                 initial_conditions = [int(x.strip()) for x in initial_conditions]
@@ -87,13 +90,18 @@ class RecurrenceSolverGUI:
     def visualize(self):
         try:
             relation = self.relation_entry.get().strip().lower()
-            if relation == 'factorial':
+            if relation in ['factorial','towerofhanoi']:
                 initial_conditions_str = self.initial_conditions_entry.get().strip()
                 if not initial_conditions_str.isdigit():
                     raise ValueError("Please enter a single non-negative integer for factorial.")
                 n = int(initial_conditions_str)
+                if relation == 'factorial':
                 # Generate factorial sequence from 0 to n
-                terms = [factorial(i) for i in range(n + 1)]
+                    terms = [factorial(i) for i in range(n + 1)]
+                    visualize_sequence(terms)
+                else:
+                    terms = [2**i - 1 for i in range(1, n + 1)]
+                    visualize_sequence(terms,start_n=1)
             else:
                 initial_conditions = self.initial_conditions_entry.get().split(',')
                 initial_conditions = [int(x.strip()) for x in initial_conditions]
